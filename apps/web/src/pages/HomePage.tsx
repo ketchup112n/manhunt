@@ -87,10 +87,10 @@ export function HomePage() {
             </div>
 
             <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">
-              A live game of hide and seek across the real world. Every location
-              ping exposes both teams — hunters track runners, runners track
-              hunters. Plus a live field map with a facing arrow. The city
-              decides the rest.
+              Manhunt is a live outdoor game played in the real world. Hunters
+              track runners, runners track hunters, and every location ping
+              exposes both teams. Create a lobby and play the Manhunt game with
+              your friends.
             </p>
 
             <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
