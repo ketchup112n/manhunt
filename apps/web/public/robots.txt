@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /lobby/
+Disallow: /game/
+Disallow: /results
+
+Sitemap: https://themanhunt.in/sitemap.xml

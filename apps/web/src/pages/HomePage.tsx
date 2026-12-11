@@ -6,6 +6,7 @@ import { RadarPanel } from "@/components/game/RadarPanel";
 import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
+import { useSplash } from "@/store/splash";
 
 const steps = [
   {
@@ -35,6 +36,8 @@ const steps = [
 ];
 
 export function HomePage() {
+  const splash = useSplash((state) => state.text);
+
   return (
     <div className="flex min-h-dvh flex-col">
       <TopBar
@@ -65,13 +68,23 @@ export function HomePage() {
               <span className="label-mono text-runner">Real-world pursuit protocol</span>
             </div>
 
-            <h1 className="display text-[clamp(3.8rem,15vw,9.5rem)] font-bold leading-[0.78] tracking-[-0.025em] text-ink">
-              Hide.
-              <br />
-              Run.
-              <br />
-              <span className="text-runner">Survive.</span>
-            </h1>
+            <div className="relative">
+              <h1 className="display text-[clamp(3.8rem,15vw,9.5rem)] font-bold leading-[0.78] tracking-[-0.025em] text-ink">
+                Hide.
+                <br />
+                Run.
+                <br />
+                <span className="text-runner">Survive.</span>
+              </h1>
+              {splash ? (
+                <span
+                  title={splash}
+                  className="hero-splash absolute -bottom-5 right-0 max-w-[12rem] truncate font-display text-[11px] font-semibold uppercase leading-none tracking-[0.06em] text-runner sm:max-w-[16rem] sm:text-xs lg:text-sm"
+                >
+                  {splash}
+                </span>
+              ) : null}
+            </div>
 
             <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">
               A live game of hide and seek across the real world. Every location

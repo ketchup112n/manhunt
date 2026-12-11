@@ -520,8 +520,8 @@ export function DevPanel() {
               </div>
             </div>
             <p className="mt-1.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
-              Empty text restores the default. Hidden on phones, and the free
-              server forgets edits when it restarts.
+              Shown beside the main headline. Empty text restores the default,
+              and the free server forgets edits when it restarts.
             </p>
           </section>
 
