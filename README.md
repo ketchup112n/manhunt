@@ -31,7 +31,7 @@ The Vite dev server proxies `/api` and `/ws` to the backend. Open the site on a 
 | `npm run start` | Serve the built web app and realtime API on port 8787 |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Type-check both workspaces |
-| `npm run test` | Run zone-schedule and lobby unit tests |
+| `npm run test` | Run the web and server unit tests |
 | `npm run preview` | Preview the production web build |
 
 ### Environment
@@ -122,6 +122,7 @@ Make sure the platform forwards WebSocket upgrades to the same port.
 | Route | Screen |
 | --- | --- |
 | `/` | Landing / entry |
+| `/how-to-play` | Rules guide for real-life manhunt |
 | `/create` | Create a real lobby and configure rules |
 | `/join` | Join with a lobby code |
 | `/join/:code` | Join with a prefilled code |
@@ -167,7 +168,7 @@ Caught runners keep streaming their own GPS so their spectator map still tracks 
 
 ### Dev bots
 
-The dev console (right-edge **Demo** tab, development builds only) can fill the lobby with bots for solo testing. Bots are assigned a balanced mix of hunters and runners, marked ready, and can be cleared again. The same panel reveals runner PINs and lets you jump between screens. It is locked behind a 4-digit access code (**1905**) so only the host can open it.
+The dev console (right-edge **Demo** tab, unlocked with the access code) can fill the lobby with bots for solo testing. Bots are assigned a balanced mix of hunters and runners, marked ready, and can be cleared again. The same panel reveals runner PINs and lets you jump between screens. It is locked behind a 4-digit access code (**1905**) so only the host can open it.
 
 ### Privacy
 
@@ -198,6 +199,8 @@ The same schedule powers the settings summary, the lobby schedule warning, the m
 | `POST /api/lobbies/:code/join` | Join a lobby: `{ name }` → `{ code, playerId, token }` |
 | `GET /api/lobbies/:code` | Lobby summary and player count |
 | `GET /api/health` | Server health and lobby count |
+| `POST /api/presence` | Heartbeat: returns the online count and current splash line |
+| `GET/POST /api/splash` | Read or set the home headline splash (POST needs the access code) |
 | `WS /ws?code=...&token=...` | Realtime state and actions |
 
 Every socket receives a tailored snapshot: lobby settings, player list, roles, connection state, countdowns, ping status, and the caller's own PIN. Client actions are sent as JSON messages (`assignRole`, `start`, `submitTag`, `fillBots`, and so on) and validated server-side.
@@ -210,8 +213,10 @@ apps/
     src/
       index.ts      HTTP, WebSocket transport, static serving
       lobby.ts      lobby state machine, timers, PINs, bot fill
-      lobby.test.ts server unit tests
+      meta.ts       per-route head tags for the built app shell
+      splash.ts     editable home headline line
       types.ts      shared wire protocol types
+      *.test.ts     server unit tests
   web/
     src/
       components/   brand, game HUD, zone HUD, layout, UI primitives
@@ -235,4 +240,4 @@ apps/
 - Redis-backed rooms or a database for persistence across restarts
 - Authentication, rate limiting, and host migration during a round
 - Production map tile provider and offline/error states
-- Accessibility and performance pass, including route-level code splitting
+- Accessibility and performance pass

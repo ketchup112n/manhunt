@@ -2,9 +2,7 @@ import { useNavigate } from "react-router-dom";
 import {
   Info,
   MapPin,
-  Monitor,
   Moon,
-  Navigation,
   RotateCcw,
   Ruler,
   Smartphone,
@@ -117,7 +115,7 @@ export function SettingsPage() {
             <SettingSection
               icon={Volume2}
               title="Feedback"
-              description="In-game cues are simulated in this build."
+              description="Device feedback for key in-game moments."
             >
               <div className="divide-y divide-line/70">
                 <Toggle
@@ -148,13 +146,7 @@ export function SettingsPage() {
               title="Sensors"
               description="Location is requested when the round starts. Facing direction is requested separately on iOS."
             >
-              <div className="space-y-2">
-                <PermissionLine icon={MapPin} label="Precise location" />
-                <PermissionLine icon={Navigation} label="Facing direction" />
-                <PermissionLine icon={Sun} label="Screen wake lock" />
-                <PermissionLine icon={Monitor} label="Fullscreen mode" />
-              </div>
-              <div className="mt-3 flex items-start gap-2 rounded-[3px] border border-info/20 bg-info/5 px-3 py-2.5">
+              <div className="flex items-start gap-2 rounded-[3px] border border-info/20 bg-info/5 px-3 py-2.5">
                 <Info className="mt-0.5 size-3.5 shrink-0 text-info" />
                 <p className="text-[10px] leading-relaxed text-muted">
                   iOS asks once, then remembers your choice. Location and device
@@ -205,7 +197,7 @@ export function SettingsPage() {
                 Manhunt / realtime lobby
               </p>
               <p className="mt-1 text-[11px] text-muted">
-                WebSocket lobby · server timers · simulated locations
+                WebSocket lobby · server timers · live location
               </p>
             </div>
             <Button variant="ghost" size="sm" onClick={() => navigate("/")}>
@@ -321,16 +313,3 @@ function SettingSection({
   );
 }
 
-function PermissionLine({ icon: Icon, label }: { icon: typeof MapPin; label: string }) {
-  return (
-    <div className="flex items-center justify-between border-b border-line/60 py-2.5 last:border-0">
-      <div className="flex items-center gap-2">
-        <Icon className="size-3.5 text-muted" />
-        <span className="text-[11px] text-muted">{label}</span>
-      </div>
-      <Chip tone="warning" className="h-5 px-1.5 text-[7px]">
-        Simulated
-      </Chip>
-    </div>
-  );
-}

@@ -18,7 +18,6 @@ const DEFAULTS: Preferences = {
   sound: true,
   haptics: true,
   reduceMotion: false,
-  northUp: false,
 };
 
 export const usePreferences = create<PreferenceStore>()(

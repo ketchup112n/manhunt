@@ -43,7 +43,6 @@ export function DevPanel() {
   const [splashDraft, setSplashDraft] = useState("");
   const [savingSplash, setSavingSplash] = useState(false);
 
-
   useEffect(() => {
     if (!codePrompt) return;
     const onKey = (event: KeyboardEvent) => {
@@ -243,7 +242,7 @@ export function DevPanel() {
         onClose={() => setOpen(false)}
         eyebrow="Prototype controls"
         title="Demo console"
-        description="Jump between screens, force events, and simulate sensor input. This panel only renders in development builds."
+        description="Jump between screens, force events, and simulate sensor input. Unlocked with the demo access code, so it stays hidden for regular visitors."
         footer={
           <div className="grid grid-cols-2 gap-2">
             <Button variant="secondary" onClick={reset}>
@@ -471,7 +470,7 @@ export function DevPanel() {
 
           <section>
             <SectionLabel
-              label="Logo splash"
+              label="Hero splash"
               meta={`${splashDraft.length}/${SPLASH_MAX_LENGTH}`}
             />
             <div className="rounded-[3px] border border-line bg-surface-2/40 p-3">
@@ -485,7 +484,7 @@ export function DevPanel() {
                   if (event.key === "Enter") void saveSplash();
                 }}
                 maxLength={SPLASH_MAX_LENGTH}
-                placeholder="Text beside the logo"
+                placeholder="Text beside the headline"
                 className="w-full rounded-[2px] border border-line bg-canvas/60 px-2.5 py-2 font-display text-[13px] text-ink caret-ink outline-none transition-colors focus:border-runner/50"
               />
               <div className="mt-2 flex flex-wrap gap-1">

@@ -12,7 +12,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import { Chip } from "@/components/ui/Chip";
 import {
   NumberStepper,
   PresetChips,
@@ -544,15 +543,3 @@ export function SettingsCallout() {
   );
 }
 
-export function RulesChips() {
-  const settings = useGame((s) => s.settings);
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      <Chip tone="hunter">Ping {Math.round(settings.pingSec / 60)}m</Chip>
-      <Chip>{Math.round(settings.durationSec / 60)}m round</Chip>
-      <Chip tone="runner">Private tag code</Chip>
-      <Chip>{settings.showAllHuntersToRunners ? "Hunter intel on" : "Ping reveals"}</Chip>
-      {settings.zoneEnabled ? <Chip tone="warning">Zone shrinking</Chip> : null}
-    </div>
-  );
-}

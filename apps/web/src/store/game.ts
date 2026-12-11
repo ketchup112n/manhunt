@@ -109,7 +109,6 @@ interface GameStore {
   fillBots: (count?: number) => void;
   removeBots: () => void;
   setDeviceHeading: (heading: number) => void;
-  setWaking: (waking: boolean) => void;
   updateLocation: (lat: number, lng: number, accuracyM: number) => void;
   setLivePosition: (position: GeoPosition) => void;
   setPositionStatus: (status: PositionStatus, error?: string | null) => void;
@@ -618,18 +617,6 @@ export const useGame = create<GameStore>((set, get) => {
       set((state) => ({ settings: { ...state.settings, ...settings } }));
     },
 
-    setWaking: (waking) => {
-      set((state) => {
-        if (state.connection === "waking" && !waking) {
-          return { connection: "connecting" };
-        }
-        if (state.connection === "connecting" && waking) {
-          return { connection: "waking" };
-        }
-        return {};
-      });
-    },
-
     assignPlayerRole: (id, role) => {
       send({ type: "assignRole", playerId: id, role });
     },
@@ -773,10 +760,6 @@ export const useGame = create<GameStore>((set, get) => {
 });
 
 export const useYou = () => useGame((s) => s.players.find((p) => p.isYou));
-export const useHunters = () =>
-  useGame((s) => s.players.filter((p) => p.role === "hunter"));
-export const useRunners = () =>
-  useGame((s) => s.players.filter((p) => p.role === "runner"));
 
 /**
  * Live shrinking-zone state for the active round. Each interval splits into a

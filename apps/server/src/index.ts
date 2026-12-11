@@ -40,7 +40,7 @@ const lastActivity = new Map<string, number>();
 const PRESENCE_TTL_MS = 40_000;
 const presence = new Map<string, number>();
 
-/** Editable line beside the logo; resets to the default when the server restarts. */
+/** Editable line beside the hero headline; resets to the default when the server restarts. */
 let splashText = DEFAULT_SPLASH;
 
 function prunePresence(now = Date.now()): void {

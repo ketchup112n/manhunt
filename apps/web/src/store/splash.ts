@@ -4,7 +4,7 @@ import { create } from "zustand";
 export const SPLASH_MAX_LENGTH = 48;
 
 interface SplashStore {
-  /** Line shown beside the logo, or null before the first presence beat. */
+  /** Line shown beside the hero headline, or null before the first presence beat. */
   text: string | null;
   setText: (text: string) => void;
 }

@@ -74,12 +74,6 @@ export function formatDurationLabel(minutes: number): string {
   return m === 0 ? `${h} hr` : `${h} hr ${m} min`;
 }
 
-export function formatAgo(seconds: number): string {
-  if (seconds < 5) return "just now";
-  if (seconds < 60) return `${seconds}s ago`;
-  return `${Math.floor(seconds / 60)}m ${seconds % 60}s ago`;
-}
-
 export interface PositionedPlayer extends LatLng {
   id: string;
   name: string;

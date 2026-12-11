@@ -481,10 +481,6 @@ export class Lobby {
     return removed;
   }
 
-  findPlayer(playerId: string): LobbyPlayer | undefined {
-    return this.players.get(playerId);
-  }
-
   findByToken(token: string): LobbyPlayer | undefined {
     return [...this.players.values()].find((player) => player.token === token);
   }
@@ -651,7 +647,7 @@ export class Lobby {
     this.invalidateSharedCache();
   }
 
-  /** Host restart: return the finished lobby to a fresh briefing room. */
+  /** Host restart: return the finished lobby to a fresh lobby. */
   private resetToLobby(): void {
     this.phase = "lobby";
     this.resultWinner = null;

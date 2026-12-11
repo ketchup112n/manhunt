@@ -1,7 +1,6 @@
 export type Role = "hunter" | "runner" | "unassigned";
 export type GamePhase = "lobby" | "reveal" | "prep" | "active" | "ended";
 export type Winner = "hunters" | "runners";
-export type TagState = "idle" | "success" | "invalid" | "no-target";
 
 export interface GameSettings {
   prepSec: number;

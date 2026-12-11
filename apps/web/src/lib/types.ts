@@ -81,7 +81,6 @@ export interface Preferences {
   sound: boolean;
   haptics: boolean;
   reduceMotion: boolean;
-  northUp: boolean;
 }
 
 export interface LobbySession {

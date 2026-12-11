@@ -1,5 +1,5 @@
 /**
- * Splash line shown at the bottom-right of the wordmark.
+ * Splash line shown beside the main headline on the home page.
  *
  * The demo console can change it over `/api/splash`, so the text is stored in
  * memory rather than baked into the bundle. That means an edit is visible to
