@@ -84,7 +84,9 @@ export function LocationGate() {
     phase === "active";
 
   const suppressed =
-    pathname.startsWith("/results") || pathname.startsWith("/settings");
+    pathname.startsWith("/results") ||
+    pathname.startsWith("/settings") ||
+    pathname.startsWith("/how-to-play");
 
   if (!checked) return null;
   if (permission === "granted" || permission === "unsupported") return null;

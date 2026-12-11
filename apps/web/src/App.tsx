@@ -22,6 +22,7 @@ import type { Role } from "@/lib/types";
 
 const CreateLobbyPage = lazy(() => import("@/pages/CreateLobbyPage").then((m) => ({ default: m.CreateLobbyPage })));
 const JoinPage = lazy(() => import("@/pages/JoinPage").then((m) => ({ default: m.JoinPage })));
+const HowToPlayPage = lazy(() => import("@/pages/HowToPlayPage").then((m) => ({ default: m.HowToPlayPage })));
 const LobbyPage = lazy(() => import("@/pages/LobbyPage").then((m) => ({ default: m.LobbyPage })));
 const HunterPage = lazy(() => import("@/pages/HunterPage").then((m) => ({ default: m.HunterPage })));
 const RunnerPage = lazy(() => import("@/pages/RunnerPage").then((m) => ({ default: m.RunnerPage })));
@@ -186,6 +187,14 @@ export function App() {
         <Routes>
           <Route element={<AppShell />}>
             <Route index element={<HomePage />} />
+            <Route
+              path="how-to-play"
+              element={
+                <Suspense fallback={<LoadingFallback />}>
+                  <HowToPlayPage />
+                </Suspense>
+              }
+            />
             <Route
               path="create"
               element={

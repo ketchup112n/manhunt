@@ -138,16 +138,20 @@ export function HomePage() {
         </section>
 
         <section className="relative z-10 pb-12 sm:pb-16">
-          <div className="mb-5 flex items-end justify-between gap-4">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <div>
               <p className="label-mono mb-2">Protocol briefing</p>
               <h2 className="display text-2xl font-semibold text-ink sm:text-3xl">
                 Two roles. One outcome.
               </h2>
             </div>
-            <span className="hidden font-mono text-[8px] uppercase tracking-[0.18em] text-faint md:block">
-              Read before deploy
-            </span>
+            <Link
+              to="/how-to-play"
+              className="group flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-faint transition-colors hover:text-runner"
+            >
+              How to play Manhunt
+              <ArrowUpRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
           <div className="grid gap-3 md:grid-cols-3">
