@@ -1,39 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Crosshair, FlaskConical, Radar, Navigation, Fingerprint } from "lucide-react";
+import { ArrowUpRight, BookOpen, Crosshair, FlaskConical } from "lucide-react";
 import { TopBar } from "@/components/layout/TopBar";
 import { PresenceBadge } from "@/components/layout/Presence";
 import { RadarPanel } from "@/components/game/RadarPanel";
 import { buttonStyles } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { useSplash } from "@/store/splash";
-
-const steps = [
-  {
-    index: "01",
-    icon: Radar,
-    title: "Pings expose both sides",
-    body: "Runner coordinates are revealed at set intervals — and hunters are exposed to runners for the same window. Between pings, both sides go dark.",
-    meta: "Location intelligence",
-    tone: "hunter" as const,
-  },
-  {
-    index: "02",
-    icon: Navigation,
-    title: "Runners hold the line",
-    body: "A live field map keeps your squad and the caught sites in view, with a facing arrow on your own marker. Stay out of reach, keep moving, and stay inside the play area — step outside and hunters see your live location until you return.",
-    meta: "Directional awareness",
-    tone: "runner" as const,
-  },
-  {
-    index: "03",
-    icon: Fingerprint,
-    title: "The tag decides it",
-    body: "A hunter must get close and enter the runner's private 4-digit PIN. One clean handoff removes a runner from the field — no confirmation needed.",
-    meta: "PIN handoff",
-    tone: "neutral" as const,
-  },
-];
 
 export function HomePage() {
   const splash = useSplash((state) => state.text);
@@ -103,6 +75,24 @@ export function HomePage() {
               </Link>
             </div>
 
+            <Link
+              to="/how-to-play"
+              className="guide-cta group mt-3 flex max-w-md items-center justify-between gap-4 rounded-[3px] border bg-runner/[0.07] px-4 py-3 transition-colors hover:bg-runner/[0.12]"
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <BookOpen className="size-4 shrink-0 text-runner" />
+                <span className="min-w-0">
+                  <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-runner">
+                    How to play Manhunt
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11px] text-muted">
+                    Rules, roles, ping timing, and round length.
+                  </span>
+                </span>
+              </span>
+              <ArrowUpRight className="size-4 shrink-0 text-runner transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+
             <div className="mt-6 flex max-w-md items-start gap-2.5 border-l-2 border-warning/50 pl-3">
               <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-warning" />
               <p className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-faint">
@@ -134,59 +124,6 @@ export function HomePage() {
               Field preview
             </div>
             <RadarPanel className="lg:mt-2" />
-          </div>
-        </section>
-
-        <section className="relative z-10 pb-12 sm:pb-16">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-            <div>
-              <p className="label-mono mb-2">Protocol briefing</p>
-              <h2 className="display text-2xl font-semibold text-ink sm:text-3xl">
-                Two roles. One outcome.
-              </h2>
-            </div>
-            <Link
-              to="/how-to-play"
-              className="group flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-faint transition-colors hover:text-runner"
-            >
-              How to play Manhunt
-              <ArrowUpRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-
-          <div className="grid gap-3 md:grid-cols-3">
-            {steps.map((step) => (
-              <Card
-                key={step.index}
-                corners
-                className="group relative overflow-hidden p-5 transition-colors hover:border-line-strong"
-              >
-                <div className="flex items-start justify-between">
-                  <span
-                    className={
-                      step.tone === "hunter"
-                        ? "flex size-10 items-center justify-center rounded-[3px] border border-hunter/25 bg-hunter/10 text-hunter"
-                        : step.tone === "runner"
-                          ? "flex size-10 items-center justify-center rounded-[3px] border border-runner/25 bg-runner/10 text-runner"
-                          : "flex size-10 items-center justify-center rounded-[3px] border border-line-strong bg-surface-2 text-muted"
-                    }
-                  >
-                    <step.icon className="size-4.5" />
-                  </span>
-                  <span className="font-mono text-[10px] tabular text-faint">{step.index}</span>
-                </div>
-                <h3 className="mt-8 font-display text-xl font-semibold uppercase tracking-[0.03em] text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 min-h-[72px] text-[12px] leading-relaxed text-muted">{step.body}</p>
-                <div className="mt-4 flex items-center gap-2 border-t border-line pt-3">
-                  <span className="size-1 rounded-full bg-current text-faint" />
-                  <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
-                    {step.meta}
-                  </span>
-                </div>
-              </Card>
-            ))}
           </div>
         </section>
       </main>
