@@ -7,9 +7,10 @@ const HOME_DESCRIPTION =
 const HOME_CANONICAL = "https://themanhunt.in/";
 
 /**
- * Sets the title, meta description, and canonical URL for a route, then
- * restores the home values on unmount. The app is a single-page bundle, so
- * without this every route would keep the home metadata.
+ * Sets the title, meta description, and canonical URL for a route. The app is a
+ * single-page bundle, so without this every route would keep the home metadata.
+ * On unmount the home values come back, but only if this page still owns the
+ * tags, so a transition into another metadata page is not overwritten.
  */
 export function usePageMeta(
   title: string,
@@ -19,20 +20,17 @@ export function usePageMeta(
   useEffect(() => {
     const meta = document.querySelector('meta[name="description"]');
     const canonical = document.querySelector('link[rel="canonical"]');
-    const previousDescription = meta?.getAttribute("content") ?? HOME_DESCRIPTION;
-    const previousCanonical = canonical?.getAttribute("href") ?? HOME_CANONICAL;
+    const url = path === "/" ? HOME_CANONICAL : `https://themanhunt.in${path}`;
 
     document.title = title;
     meta?.setAttribute("content", description);
-    canonical?.setAttribute(
-      "href",
-      path === "/" ? HOME_CANONICAL : `https://themanhunt.in${path}`,
-    );
+    canonical?.setAttribute("href", url);
 
     return () => {
+      if (document.title !== title) return;
       document.title = HOME_TITLE;
-      meta?.setAttribute("content", previousDescription);
-      canonical?.setAttribute("href", previousCanonical);
+      meta?.setAttribute("content", HOME_DESCRIPTION);
+      canonical?.setAttribute("href", HOME_CANONICAL);
     };
   }, [title, description, path]);
 }

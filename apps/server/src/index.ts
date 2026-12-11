@@ -1,10 +1,11 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Duplex } from "node:stream";
 import { WebSocket, WebSocketServer } from "ws";
 import { Lobby, createLobbyCode, normalizeName } from "./lobby.ts";
+import { renderShell } from "./meta.ts";
 import {
   DEFAULT_SPLASH,
   SPLASH_CODE,
@@ -405,6 +406,12 @@ function serveStatic(pathname: string, response: ServerResponse): void {
     // conservative; harmless if the zone already caches.
     "cloudflare-cdn-cache-control": ext === ".html" ? "no-cache" : cacheControl,
   });
+
+  if (ext === ".html") {
+    response.end(renderShell(readFileSync(file, "utf8"), pathname));
+    return;
+  }
+
   createReadStream(file).pipe(response);
 }
 
